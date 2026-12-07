@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vasooli: receivables inbox</title>
+<meta name="description" content="Receivables inbox for an Indian distributor: who paid, who promised, who to hold.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161c26" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vasooli">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,6 +21,9 @@
 </head>
 <body>
 <header class="bar">
+  <button class="back" id="back" aria-label="Back to inbox">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
   <div class="brand" aria-label="Vasooli">
     <span class="brand-word">Vasooli</span><span class="brand-dev" lang="hi">वसूली</span>
   </div>
@@ -19,9 +32,18 @@
     <span class="owed-text"><span id="owed-label">owed to you</span><span class="owed-delta" id="cleared"></span></span>
   </div>
   <nav class="tabs" role="tablist" aria-label="Views">
-    <button role="tab" class="tab" data-view="inbox" aria-selected="true">Inbox <span class="count" id="pending-count"></span></button>
-    <button role="tab" class="tab" data-view="accuracy" aria-selected="false">With and without SIE</button>
-    <button role="tab" class="tab" data-view="books" aria-selected="false">Books</button>
+    <button role="tab" class="tab" id="tab-inbox" data-view="inbox" aria-selected="true" aria-controls="view-inbox">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      <span>Inbox</span> <span class="count" id="pending-count" aria-label="needing your OK"></span>
+    </button>
+    <button role="tab" class="tab" id="tab-accuracy" data-view="accuracy" aria-selected="false" aria-controls="view-accuracy" tabindex="-1">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v2M12 11v6M17 7v10"/></svg>
+      <span><span class="tab-long">With and without </span>SIE</span>
+    </button>
+    <button role="tab" class="tab" id="tab-books" data-view="books" aria-selected="false" aria-controls="view-books" tabindex="-1">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Books</span>
+    </button>
   </nav>
   <div class="bar-end">
     <span class="mode" id="mode"></span>
@@ -29,14 +51,19 @@
   </div>
 </header>
 
-<main id="view-inbox" class="view inbox">
-  <aside class="list" id="list" aria-label="Messages"></aside>
-  <section class="case" id="case" aria-live="polite"></section>
+<main id="view-inbox" class="view inbox" role="tabpanel" aria-labelledby="tab-inbox">
+  <aside class="list" id="list" aria-label="Messages" aria-busy="true">
+    <div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="sr-only">Loading the inbox</span>
+  </aside>
+  <section class="case" id="case" aria-live="polite">
+    <div class="case-main" id="case-main"></div>
+    <div class="case-steps" id="case-steps"></div>
+  </section>
   <section class="decision" id="decision"></section>
 </main>
 
-<main id="view-accuracy" class="view page" hidden></main>
-<main id="view-books" class="view page" hidden></main>
+<main id="view-accuracy" class="view page" role="tabpanel" aria-labelledby="tab-accuracy" hidden></main>
+<main id="view-books" class="view page" role="tabpanel" aria-labelledby="tab-books" hidden></main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="/static/app.js"></script>
