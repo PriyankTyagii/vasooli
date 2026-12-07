@@ -78,6 +78,12 @@ Optional: record a ~20 second Marathi voice note and save it as `data/inbox/voic
 - **Middle:** the message as it arrived (WhatsApp bubble, the highlighted bank-statement row, the remittance PDF, the chit photo, the voice note) and the numbered steps Vasooli took, each tagged with the SIE model or local method that ran it.
 - **Right:** who it matched and how confidently (bars against the match threshold), what changes in the books invoice by invoice, and the drafted reply. Edit the reply if you like; the guard checks it again before **Approve and send**.
 
+On a phone it behaves like a native app: the inbox is the home screen, tapping a message opens it full screen (the back gesture returns to the list), a bottom tab bar switches views, and Approve / Reject sit in a bar above the home indicator. It follows the system light or dark setting and can be added to the home screen as an app. To open it on your phone over the same Wi-Fi:
+
+```bash
+python3 -m vasooli serve --host 0.0.0.0   # prints the address to open on your phone
+```
+
 Approving stamps the case (Paid, On hold, Disputed, Escalated) and the "owed to you" total at the top drops. Keys: `A` approve, `R` reject, `J`/`K` move. Other tabs: **With and without SIE** (the accuracy comparison) and **Books** (what each customer owes, before and after your approvals).
 
 ## Design choices
