@@ -121,7 +121,8 @@ class Handler(BaseHTTPRequestHandler):
         if not path.is_file():
             self._json(404, {"error": "Not found."})
             return
-        ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        ctype = {".webmanifest": "application/manifest+json", ".svg": "image/svg+xml"}.get(
+            path.suffix, mimetypes.guess_type(path.name)[0] or "application/octet-stream")
         if ctype.startswith("text/") or ctype in ("application/javascript",):
             ctype += "; charset=utf-8"
         self._send(200, path.read_bytes(), ctype)
@@ -165,14 +166,25 @@ class Handler(BaseHTTPRequestHandler):
         self._json(404, {"error": "Not found."})
 
 
-def serve(port: int = 8000, offline: bool = False, open_browser: bool = True) -> None:
+def serve(port: int = 8000, offline: bool = False, open_browser: bool = True, host: str = "127.0.0.1") -> None:
     global OFFLINE
     OFFLINE = offline
     OUT.mkdir(exist_ok=True)
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    httpd = ThreadingHTTPServer((host, port), Handler)
     url = f"http://127.0.0.1:{port}/"
     settings = get_settings(offline=offline)
     print(f"Vasooli is running at {url}")
+    if host not in ("127.0.0.1", "localhost"):
+        import socket
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("10.255.255.255", 1))
+            lan = s.getsockname()[0]
+            s.close()
+            print(f"On your phone (same Wi-Fi): http://{lan}:{port}/")
+        except OSError:
+            pass
+        print("Anyone on this network can open it. Stop the server when you are done.")
     print("Mode:", f"live SIE at {settings.base_url}" if settings.live else "offline fallback (no SIE_API_KEY)")
     print("Press Ctrl+C to stop.")
     if open_browser:

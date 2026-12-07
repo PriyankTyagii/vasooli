@@ -64,6 +64,8 @@ def main(argv: list[str] | None = None) -> None:
     sv.add_argument("--port", type=int, default=8000)
     sv.add_argument("--offline", action="store_true")
     sv.add_argument("--no-browser", action="store_true")
+    sv.add_argument("--host", default="127.0.0.1",
+                    help="use 0.0.0.0 to open the app on your phone over Wi-Fi")
     e = sub.add_parser("eval", help="matching accuracy with and without SIE")
     e.add_argument("--offline", action="store_true")
     args = p.parse_args(argv)
@@ -78,7 +80,7 @@ def main(argv: list[str] | None = None) -> None:
         _report()
     elif args.cmd == "serve":
         from .server import serve
-        serve(args.port, args.offline, not args.no_browser)
+        serve(args.port, args.offline, not args.no_browser, args.host)
     elif args.cmd == "eval":
         cmd_eval(args)
 
