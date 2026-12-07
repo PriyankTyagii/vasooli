@@ -17,6 +17,7 @@ from .sie import SIEClient, SIEError
 from .trace import Trace
 
 FIRM = "Kalyani Distributors"
+LANG_NAMES = {"en": "English", "hinglish": "Hinglish", "hi": "Hindi", "mr": "Marathi"}
 
 TEMPLATES: dict[str, dict[str, str]] = {
     "payment_confirmed": {
@@ -173,8 +174,8 @@ def guard(draft: Draft, outcome: Outcome, book: Book, sie: SIEClient, trace: Tra
             trace.sie("guard", "generate", model, f"Guard model says {model_verdict}.")
         except SIEError as exc:
             trace.local("guard", "local policy", "Guard model unavailable.", fallback_reason=str(exc))
-    trace.local("guard", "local policy", f"{verdict.upper()}" + (f": {'; '.join(issues)}" if issues else
-                ": amounts match the books, no threats, no other customers named."))
+    trace.local("guard", "local policy", ("Blocked: " + "; ".join(issues) + ".") if issues else
+                "Safe to send: amounts match the books, no threats, no other customer named.")
     draft.guard_verdict, draft.guard_engine, draft.guard_notes = verdict, engine, issues
 
 
@@ -186,7 +187,7 @@ def draft_reply(outcome: Outcome, language: str, book: Book, sie: SIEClient, tra
         lang, name = language, book.customer(outcome.recipient)["name"]
     text, used = render(outcome.template, lang, outcome.facts)
     mentions_money = "₹" in text
-    trace.local("reply", f"template '{outcome.template}'", f"Drafted in {used} for {name}.")
+    trace.local("reply", f"template '{outcome.template}'", f"Wrote the reply in {LANG_NAMES.get(used, used)} for {name}.")
     d = Draft(used, text, name, mentions_money)
     guard(d, outcome, book, sie, trace)
     return d

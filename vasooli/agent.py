@@ -20,15 +20,15 @@ from .understand import understand
 def needs_approval(outcome, draft, book: Book) -> tuple[bool, str]:
     cfg = book.rules["approval"]
     if draft.guard_verdict != "safe":
-        return True, "guard flagged the draft"
+        return True, "was flagged by the guard"
     if cfg["require_for_money_actions"] and any(a.money for a in outcome.actions):
         return True, "changes money in the books"
     internal = outcome.recipient.startswith("staff:")
     if internal and cfg["internal_staff_messages_auto_send"]:
-        return False, "internal message to staff"
+        return False, "is an internal message to your staff"
     if cfg["require_for_replies_mentioning_amounts"] and draft.mentions_money:
-        return True, "reply quotes amounts to a customer"
-    return False, "no money involved"
+        return True, "quotes amounts to a customer"
+    return False, "involves no money"
 
 
 def process(msg: dict[str, Any], book: Book, sie: SIEClient) -> dict[str, Any]:
@@ -52,7 +52,7 @@ def process(msg: dict[str, Any], book: Book, sie: SIEClient) -> dict[str, Any]:
     approve, why = needs_approval(outcome, draft, book)
     status = "awaiting_approval" if approve else "sent"
     trace.local("approval", "approval policy",
-                ("WAITING for a person: " if approve else "Auto-sent: ") + why)
+                ("Waits for your OK because it " if approve else "Sent without waiting because it ") + why + ".")
 
     customer = book.customer(match.customer_id) if match.customer_id else None
     return {

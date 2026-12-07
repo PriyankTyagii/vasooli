@@ -157,7 +157,7 @@ def rank(query: str, book: Book, method: str, sie: SIEClient | None = None) -> l
 def resolve(text: str, book: Book, sie: SIEClient, trace: Trace, *, sender: str | None = None,
             mentions: list[str] | None = None) -> Match:
     if sender and (c := book.by_contact(sender)):
-        trace.local("match", "registered contact", f"Sender {sender} is {c['name']}.")
+        trace.local("match", "registered contact", f"Known sender: {sender} belongs to {c['name']}.")
         return Match("contact", sender, [(c["id"], 1.0)], "matched", c["id"], 1.0,
                      "sender's phone/email is registered to this customer", via="registered contact")
 
@@ -177,8 +177,8 @@ def resolve(text: str, book: Book, sie: SIEClient, trace: Trace, *, sender: str 
     conf = ranked[0][1]
     alts = [{"id": i, "name": book.customer(i)["name"], "city": book.customer(i)["city"], "score": round(s, 3)}
             for i, s in ranked[:3]]
-    summary = (f"{decision.upper()}: {book.customer(cid)['name']} ({why})" if cid
-               else f"{decision.upper()}: {why}")
+    summary = (f"This is {book.customer(cid)['name']}: {why}." if cid
+               else f"Not sure who this is: {why}.")
     if method == "sie":
         trace.sie("match", "score", sie.settings.model("SIE_MODEL_RERANK"), summary, query=query, top3=alts)
     else:

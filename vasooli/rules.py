@@ -181,12 +181,12 @@ def order_rules(msg, und, match, book: Book, trace: Trace) -> Outcome:
     if cfg["use_credit_limit"] and outstanding >= c["credit_limit"]:
         reasons.append(f"outstanding ₹{inr(outstanding)} ≥ credit limit ₹{inr(c['credit_limit'])}")
     if reasons:
-        trace.local("rules", "credit hold", "HOLD: " + "; ".join(reasons))
+        trace.local("rules", "credit hold", "Hold the order: " + "; ".join(reasons) + ".")
         return Outcome(f"Order from {c['name']} held: {reasons[0]}", "order_hold", cid, facts,
                        [Action("hold_order", f"Hold order ({order}) until ₹{inr(overdue_amt)} overdue is cleared",
                                False, {"customer": cid, "order": order, "reasons": reasons})],
                        flags=reasons)
-    trace.local("rules", "credit hold", "Within terms: order can be released.")
+    trace.local("rules", "credit hold", "Within credit terms, so the order can go out.")
     return Outcome(f"Order from {c['name']} accepted", "order_ok", cid, facts,
                    [Action("create_order", f"Create sales order: {order}", False, {"customer": cid, "order": order})])
 
@@ -225,7 +225,7 @@ def promise_rules(msg, und, match, book: Book, trace: Trace) -> Outcome:
                       {"customer": cid, "amount": amount, "promised_for": when})]
     if len(broken) >= cfg["escalate_after_broken"]:
         dates = ", ".join(parse_date(p["promised_for"]).strftime("%d %b") for p in broken)
-        trace.local("rules", "broken-promise rule", f"ESCALATE: {len(broken)} broken promises ({dates}).")
+        trace.local("rules", "broken-promise rule", f"Escalate to you: {len(broken)} earlier promises were broken ({dates}).")
         actions.append(Action("escalate", f"Escalate {c['name']} to owner; stop new credit after "
                               f"{nice} if unpaid", False, {"customer": cid}))
         return Outcome(f"{c['name']} promised again after {len(broken)} broken promises: escalated",
@@ -233,7 +233,7 @@ def promise_rules(msg, und, match, book: Book, trace: Trace) -> Outcome:
                        internal_note=f"{c['name']} has broken {len(broken)} promises ({dates}). New promise: "
                                      f"₹{inr(amount)} by {nice}. Recommend a call from you and "
                                      f"stopping credit if this one slips.")
-    trace.local("rules", "broken-promise rule", f"{len(broken)} broken promises: normal follow-up.")
+    trace.local("rules", "broken-promise rule", f"{len(broken)} broken promises, so a normal follow-up.")
     return Outcome(f"Promise from {c['name']} recorded", "promise_noted", cid, facts, actions)
 
 
