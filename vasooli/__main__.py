@@ -1,5 +1,6 @@
 """Command line.
 
+  python3 -m vasooli serve [--port 8000]   open the inbox app in your browser
   python3 -m vasooli run [--offline]       process the inbox, write out/run.json and out/report.html
   python3 -m vasooli approve M5 M6 | all   approve pending cases (applies them to the books)
   python3 -m vasooli reject M3             reject a pending case
@@ -59,6 +60,10 @@ def main(argv: list[str] | None = None) -> None:
     j = sub.add_parser("reject", help="reject pending cases")
     j.add_argument("ids", nargs="+")
     sub.add_parser("report", help="rebuild the HTML report")
+    sv = sub.add_parser("serve", help="open the inbox app in your browser")
+    sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument("--offline", action="store_true")
+    sv.add_argument("--no-browser", action="store_true")
     e = sub.add_parser("eval", help="matching accuracy with and without SIE")
     e.add_argument("--offline", action="store_true")
     args = p.parse_args(argv)
@@ -71,6 +76,9 @@ def main(argv: list[str] | None = None) -> None:
         cmd_decide(args, "rejected")
     elif args.cmd == "report":
         _report()
+    elif args.cmd == "serve":
+        from .server import serve
+        serve(args.port, args.offline, not args.no_browser)
     elif args.cmd == "eval":
         cmd_eval(args)
 
