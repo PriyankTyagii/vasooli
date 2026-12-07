@@ -41,7 +41,7 @@ Every step is written to a trace showing which engine handled it. When SIE is no
 
 | Method | Top-1 accuracy | Precision when it auto-matches | Wrong auto-matches | Asked a person |
 |---|---|---|---|---|
-| No SIE: plain fuzzy match (difflib) | 62% | 89% | 2 | 17 |
+| No SIE: plain fuzzy match (difflib) | 63% | 89% | 2 | 17 |
 | No SIE: hand-written abbreviations + fuzzy tokens | 69% | 91% | 2 | 13 |
 | **SIE reranker** (`BAAI/bge-reranker-v2-m3`) | run with `SIE_API_KEY` set | | | |
 
@@ -54,8 +54,9 @@ Python 3.9+, no packages to install.
 ```bash
 git clone https://github.com/PriyankTyagii/vasooli && cd vasooli
 
-python3 -m vasooli run            # process the inbox → out/report.html
-python3 -m vasooli approve M1 M5  # approve cases (or: approve all)
+python3 -m vasooli serve          # opens the inbox app at http://127.0.0.1:8000
+python3 -m vasooli run            # or: process the inbox on the command line → out/report.html
+python3 -m vasooli approve M1 M5  # approve from the command line (or: approve all)
 python3 -m vasooli eval           # matching accuracy with and without SIE
 python3 -m unittest discover -s tests -t .
 ```
@@ -68,6 +69,16 @@ python3 -m vasooli run
 ```
 
 Optional: record a ~20 second Marathi voice note and save it as `data/inbox/voice_ganesh.ogg` (or `.m4a`/`.mp3`/`.wav`). With SIE on, M7 transcribes the real recording instead of using the bundled transcript.
+
+## The app
+
+`python3 -m vasooli serve` opens an inbox for the owner:
+
+- **Left:** every message, with the ones that need your OK first.
+- **Middle:** the message as it arrived (WhatsApp bubble, the highlighted bank-statement row, the remittance PDF, the chit photo, the voice note) and the numbered steps Vasooli took, each tagged with the SIE model or local method that ran it.
+- **Right:** who it matched and how confidently (bars against the match threshold), what changes in the books invoice by invoice, and the drafted reply. Edit the reply if you like; the guard checks it again before **Approve and send**.
+
+Approving stamps the case (Paid, On hold, Disputed, Escalated) and the "owed to you" total at the top drops. Keys: `A` approve, `R` reject, `J`/`K` move. Other tabs: **With and without SIE** (the accuracy comparison) and **Books** (what each customer owes, before and after your approvals).
 
 ## Design choices
 
@@ -88,7 +99,9 @@ vasooli/
   reply.py       steps 6–7: multilingual templates + guard
   agent.py       the pipeline and approval policy
   approvals.py   human-in-the-loop decisions, ledger replay
-  report.py      out/report.html
+  report.py      out/report.html (static report)
+  server.py      local web app: python3 -m vasooli serve
+  web/           the inbox app (HTML, CSS, JS; no build step)
 data/            sample books for a Pune FMCG distributor, inbox of 7 messages
 eval/            labelled references + comparison script
 tests/           unit tests for parsers, matching and rules
