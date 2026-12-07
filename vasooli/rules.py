@@ -218,19 +218,20 @@ def promise_rules(msg, und, match, book: Book, trace: Trace) -> Outcome:
               and since <= parse_date(p["promised_for"]) < book.as_of]
     amount = und.fields.get("amount") or sum(i["amount"] - i["paid"] for i, _ in book.overdue(cid)) or book.outstanding(cid)
     when = und.fields.get("promised_for") or (book.as_of + timedelta(days=7)).isoformat()
-    facts = {"contact": c["contact"], "amount": inr(amount), "promised_for": parse_date(when).strftime("%d %b"),
+    facts = {"contact": c["contact"], "amount": inr(amount), "promised_for": when,
              "broken": len(broken)}
-    actions = [Action("record_promise", f"Record promise: ₹{inr(amount)} by {facts['promised_for']}", False,
+    nice = parse_date(when).strftime("%d %b")
+    actions = [Action("record_promise", f"Record promise: ₹{inr(amount)} by {nice}", False,
                       {"customer": cid, "amount": amount, "promised_for": when})]
     if len(broken) >= cfg["escalate_after_broken"]:
         dates = ", ".join(parse_date(p["promised_for"]).strftime("%d %b") for p in broken)
         trace.local("rules", "broken-promise rule", f"ESCALATE: {len(broken)} broken promises ({dates}).")
         actions.append(Action("escalate", f"Escalate {c['name']} to owner; stop new credit after "
-                              f"{facts['promised_for']} if unpaid", False, {"customer": cid}))
+                              f"{nice} if unpaid", False, {"customer": cid}))
         return Outcome(f"{c['name']} promised again after {len(broken)} broken promises: escalated",
                        "promise_firm", cid, facts, actions, flags=[f"{len(broken)} broken promises: {dates}"],
                        internal_note=f"{c['name']} has broken {len(broken)} promises ({dates}). New promise: "
-                                     f"₹{inr(amount)} by {facts['promised_for']}. Recommend a call from you and "
+                                     f"₹{inr(amount)} by {nice}. Recommend a call from you and "
                                      f"stopping credit if this one slips.")
     trace.local("rules", "broken-promise rule", f"{len(broken)} broken promises: normal follow-up.")
     return Outcome(f"Promise from {c['name']} recorded", "promise_noted", cid, facts, actions)
