@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vasooli: receivables inbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand" aria-label="Vasooli">
+    <span class="brand-word">Vasooli</span><span class="brand-dev" lang="hi">वसूली</span>
+  </div>
+  <div class="owed" aria-live="polite">
+    <span class="owed-figure" id="owed">₹0</span>
+    <span class="owed-text"><span id="owed-label">owed to you</span><span class="owed-delta" id="cleared"></span></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" class="tab" data-view="inbox" aria-selected="true">Inbox <span class="count" id="pending-count"></span></button>
+    <button role="tab" class="tab" data-view="accuracy" aria-selected="false">With and without SIE</button>
+    <button role="tab" class="tab" data-view="books" aria-selected="false">Books</button>
+  </nav>
+  <div class="bar-end">
+    <span class="mode" id="mode"></span>
+    <button class="btn btn-ghost" id="run" title="Re-read the whole inbox from scratch">Run the agent again</button>
+  </div>
+</header>
+
+<main id="view-inbox" class="view inbox">
+  <aside class="list" id="list" aria-label="Messages"></aside>
+  <section class="case" id="case" aria-live="polite"></section>
+  <section class="decision" id="decision"></section>
+</main>
+
+<main id="view-accuracy" class="view page" hidden></main>
+<main id="view-books" class="view page" hidden></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
