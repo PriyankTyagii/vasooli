@@ -1,0 +1,70 @@
+[
+  {
+    "id": "M1",
+    "title": "Messy bank reference",
+    "channel": "bank",
+    "from": "HDFC current account feed",
+    "received_at": "2026-12-04T10:12:00",
+    "format": "bank_csv",
+    "attachment": "../bank_statement.csv",
+    "bank_ref": "HDFCN52026120412345"
+  },
+  {
+    "id": "M2",
+    "title": "\"Sharma ji paid 15000\": which Sharma?",
+    "channel": "whatsapp",
+    "from": "+919000000101",
+    "received_at": "2026-12-07T09:41:00",
+    "format": "text",
+    "text": "Sharma ji ne aaj 15000 cash de diye, receipt bhej dena please"
+  },
+  {
+    "id": "M3",
+    "title": "New order while bills are overdue",
+    "channel": "whatsapp",
+    "from": "+919000000009",
+    "received_at": "2026-12-07T10:05:00",
+    "format": "text",
+    "text": "भाई साहब, 40 पेटी बिस्किट और 20 पेटी नमक भेज दो, कल तक चाहिए"
+  },
+  {
+    "id": "M4",
+    "title": "Complaint about damaged goods",
+    "channel": "whatsapp",
+    "from": "+919000000007",
+    "received_at": "2026-12-07T10:30:00",
+    "format": "text",
+    "text": "कालच्या डिलिव्हरीत 6 बॉक्स तेल फुटलेले आले. बिल INV-2612-006 मधून कमी करा."
+  },
+  {
+    "id": "M5",
+    "title": "PDF remittance with TDS and a short payment",
+    "channel": "email",
+    "from": "accounts@joshimedical.example",
+    "received_at": "2026-12-05T16:20:00",
+    "format": "pdf",
+    "subject": "Payment advice - November",
+    "text": "Please find attached remittance advice for NEFT done today.",
+    "attachment": "remittance_joshi.pdf"
+  },
+  {
+    "id": "M6",
+    "title": "Photo of a handwritten cheque chit",
+    "channel": "whatsapp",
+    "from": "+919000000101",
+    "received_at": "2026-12-06T18:02:00",
+    "format": "image",
+    "text": "Nashik wala chq mila",
+    "attachment": "chit_new_laxmi.png"
+  },
+  {
+    "id": "M7",
+    "title": "Marathi voice note: promise to pay",
+    "channel": "whatsapp",
+    "from": "+919000000005",
+    "received_at": "2026-12-07T11:15:00",
+    "format": "voice",
+    "attachment": "voice_ganesh.ogg",
+    "transcript_fallback": "voice_ganesh.transcript.txt"
+  }
+]

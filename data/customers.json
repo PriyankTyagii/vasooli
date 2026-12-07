@@ -1,0 +1,22 @@
+{
+  "firm": "Kalyani Distributors, Pune",
+  "as_of": "2026-12-07",
+  "customers": [
+    {"id": "C001", "name": "Sharma Kirana Stores", "aliases": ["Sharma Kirana"], "city": "Kothrud, Pune", "contact": "Rakesh", "phone": "+919000000001", "email": null, "language": "hinglish", "credit_limit": 150000, "credit_days": 30},
+    {"id": "C002", "name": "Sharma General Stores", "aliases": ["Sharma General"], "city": "Hadapsar, Pune", "contact": "Vinod", "phone": "+919000000002", "email": null, "language": "hinglish", "credit_limit": 100000, "credit_days": 30},
+    {"id": "C003", "name": "New Laxmi Supermarket", "aliases": ["New Laxmi Super Market"], "city": "Nashik", "contact": "Sandeep", "phone": "+919000000003", "email": null, "language": "mr", "credit_limit": 200000, "credit_days": 30},
+    {"id": "C004", "name": "Laxmi Provision Stores", "aliases": [], "city": "Shivajinagar, Pune", "contact": "Suresh", "phone": "+919000000004", "email": null, "language": "mr", "credit_limit": 80000, "credit_days": 21},
+    {"id": "C005", "name": "Ganesh Traders", "aliases": ["गणेश ट्रेडर्स"], "city": "Pune", "contact": "Mahesh", "phone": "+919000000005", "email": null, "language": "mr", "credit_limit": 120000, "credit_days": 30},
+    {"id": "C006", "name": "Shree Ganesh Agencies", "aliases": [], "city": "Satara", "contact": "Prakash", "phone": "+919000000006", "email": null, "language": "mr", "credit_limit": 90000, "credit_days": 30},
+    {"id": "C007", "name": "Patil Brothers Wholesale", "aliases": ["Patil Bros"], "city": "Pimpri, Pune", "contact": "Ajit", "phone": "+919000000007", "email": null, "language": "mr", "credit_limit": 250000, "credit_days": 30},
+    {"id": "C008", "name": "Joshi Medical & General Stores", "aliases": ["Joshi Medical"], "city": "Aundh, Pune", "contact": "Neha", "phone": "+919000000008", "email": "accounts@joshimedical.example", "language": "en", "credit_limit": 150000, "credit_days": 45},
+    {"id": "C009", "name": "Balaji Enterprises", "aliases": [], "city": "Chakan, Pune", "contact": "Ramesh", "phone": "+919000000009", "email": null, "language": "hi", "credit_limit": 100000, "credit_days": 30},
+    {"id": "C010", "name": "Om Sai Traders", "aliases": [], "city": "Wakad, Pune", "contact": "Dinesh", "phone": "+919000000010", "email": null, "language": "hi", "credit_limit": 75000, "credit_days": 21},
+    {"id": "C011", "name": "Deshmukh Distributors", "aliases": [], "city": "Baramati", "contact": "Anil", "phone": "+919000000011", "email": null, "language": "mr", "credit_limit": 300000, "credit_days": 45},
+    {"id": "C012", "name": "Shivam Kirana Bhandar", "aliases": [], "city": "Hinjewadi, Pune", "contact": "Shivam", "phone": "+919000000012", "email": null, "language": "hi", "credit_limit": 60000, "credit_days": 21}
+  ],
+  "staff": [
+    {"name": "Amit", "role": "Sales rep, Pune East", "phone": "+919000000101", "language": "hinglish"},
+    {"name": "Owner", "role": "Proprietor", "phone": "+919000000100", "language": "en"}
+  ]
+}

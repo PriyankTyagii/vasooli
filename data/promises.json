@@ -1,0 +1,5 @@
+[
+  {"customer": "C005", "made_on": "2026-11-01", "promised_for": "2026-11-08", "amount": 33600, "kept": false, "channel": "phone"},
+  {"customer": "C005", "made_on": "2026-11-15", "promised_for": "2026-11-22", "amount": 33600, "kept": false, "channel": "whatsapp"},
+  {"customer": "C010", "made_on": "2026-11-20", "promised_for": "2026-11-28", "amount": 8000, "kept": true, "channel": "whatsapp"}
+]

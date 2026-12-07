@@ -1,0 +1,32 @@
+{
+  "matching": {
+    "auto_match_min_score": 0.55,
+    "auto_match_min_margin": 0.15,
+    "comment": "Below either threshold the agent asks a person instead of guessing."
+  },
+  "bank_verification": {
+    "date_window_days": 3,
+    "amount_tolerance": 1
+  },
+  "allocation": {
+    "order": "invoices_named_first_then_oldest_due",
+    "short_payment_tolerance": 1
+  },
+  "tds": {
+    "accepted_sections": {"194Q": 0.001, "194C": 0.02},
+    "rate_tolerance": 0.0005
+  },
+  "credit_hold": {
+    "max_days_overdue": 15,
+    "use_credit_limit": true
+  },
+  "promises": {
+    "lookback_days": 90,
+    "escalate_after_broken": 2
+  },
+  "approval": {
+    "require_for_money_actions": true,
+    "require_for_replies_mentioning_amounts": true,
+    "internal_staff_messages_auto_send": true
+  }
+}
