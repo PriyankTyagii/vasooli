@@ -79,7 +79,7 @@ def main(offline: bool = False) -> dict:
         if r.get("skipped"):
             print(f"{r['label']:52} skipped ({r['skipped']})")
         else:
-            print(f"{r['label']:52} {r['top1']:>6.0%} {r['auto_precision']:>9.0%} {r['wrong_auto']:>6} {r['asked']:>6}")
+            print(f"{r['label']:52} {str(int(r['top1'] * 100 + 0.5)) + '%':>6} {r['auto_precision']:>9.0%} {r['wrong_auto']:>6} {r['asked']:>6}")
     print(f"\n{note}\nSIE calls made: {len(sie.calls)}. Results saved to {OUT / 'eval.json'}")
     return out
 

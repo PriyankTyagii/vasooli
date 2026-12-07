@@ -145,7 +145,7 @@ def _eval_section() -> str:
         if r.get("skipped"):
             rows.append(f'<tr><td>{e(r["label"])}</td><td colspan="4">not run: {e(r["skipped"])}</td></tr>')
             continue
-        rows.append(f'<tr><td>{e(r["label"])}</td><td class="num">{r["top1"]:.0%}</td>'
+        rows.append(f'<tr><td>{e(r["label"])}</td><td class="num">{int(r["top1"] * 100 + 0.5)}%</td>'
                     f'<td class="num">{r["auto_precision"]:.0%}</td><td class="num">{r["wrong_auto"]}</td>'
                     f'<td class="num">{r["asked"]}</td></tr>')
     return (f'<h2>Does SIE help? Matching accuracy on {ev["n"]} labelled references</h2>'
